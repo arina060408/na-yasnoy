@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build:public": "node scripts/build-public.cjs",
+    "test": "node --test",
   "sass": "sass --watch scss/main.scss css/main.css"
 },
   "keywords": [],

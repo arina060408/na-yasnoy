@@ -32,25 +32,51 @@ main > aside {
   align-items: stretch; // обе колонки одной высоты
 }
 
-.booking__left { display: flex; flex-direction: column; gap: 20px; }
-
 .booking__left { display: grid; gap: 20px; }
 
 .calendar {
   padding: 16px;
 
   &__nav { @include flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  &__nav button { background: none; border: 0; font-size: 22px; cursor: pointer; }
+  &__nav button { background: none; border: 0; font-size: 22px; cursor: pointer; min-width: 44px; min-height: 44px; }
   &__weekdays, &__days {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
     text-align: center;
   }
-  &__days button { border: 0; border-radius: 12px; padding: 8px 0; cursor: pointer; background: $beige; }
-  &__days .busy   { background: $olive; cursor: not-allowed; }
-  &__days .picked { background: $terracotta; color: #fff; }
+  &__days button {
+    position: relative;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 4px 0;
+    background: $cream;
+    color: $text;
+    cursor: pointer;
+  }
+  &__days button span { display: block; font-size: 12px; line-height: 1; }
+  &__days .busy { background: $pink; border-color: $terracotta; }
+  &__days .picked { background: $olive; }
+  &__days .past, &__days .unknown, &__days .unavailable { background: #e9e6e2; }
+  &__days .checkout { border: 2px solid $olive; }
+  button:disabled { cursor: default; }
+  &__nav button:disabled, #reset-dates:disabled { opacity: .55; }
+  button:focus-visible { outline: 2px solid $text; outline-offset: 1px; }
   &__legend { margin: 12px 0 0; font-size: 12px; }
+
+  #reset-dates, #retry-busy {
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border: 1px solid $text;
+    border-radius: 8px;
+    background: $cream;
+    color: $text;
+  }
+  #availability-recovery a { display: inline-flex; align-items: center; min-height: 44px; color: $text; margin-inline: 4px; }
+  #availability-status, #calendar-hint { margin: 10px 0; font-size: 14px; }
+  #calendar-hint:empty { display: none; }
 }
 // информация о бронировании: занимает свободное место между календарём и «Ваш выбор»
 .info {
@@ -219,6 +245,13 @@ address { font-style: normal; margin: 12px 0; }
 
 @media (max-width: 800px) {
   .booking__grid { grid-template-columns: 1fr; }
+  .booking__form input[type=text]:not(.trap),
+  .booking__form input[type=number] { font-size: 16px; }
+}
+
+@media (max-width: 480px) {
+  main > .booking { padding-inline: 8px; }
+  .calendar { padding-inline: 5px; }
 }
 
 @media (max-width: 600px) {
